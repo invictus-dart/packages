@@ -1,0 +1,94 @@
+import 'dart:ui' as ui;
+
+import 'package:camerax/camerax.dart';
+import 'package:camerax_android/camerax_android.dart';
+import 'package:material_ui/material_ui.dart';
+
+class CodesView extends StatelessWidget {
+  final List<Barcode> codes;
+
+  const CodesView({super.key, required this.codes});
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: _CodesPainter(
+        // devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
+        devicePixelRatio: 1.0,
+        codes: codes,
+        strokeWidth: 2.0,
+        color: Theme.of(context).colorScheme.primary,
+      ),
+    );
+  }
+}
+
+class _CodesPainter extends CustomPainter {
+  final double devicePixelRatio;
+  final List<Barcode> codes;
+  final double strokeWidth;
+  final Color color;
+
+  _CodesPainter({
+    required this.devicePixelRatio,
+    required this.codes,
+    required this.strokeWidth,
+    required this.color,
+  });
+
+  @override
+  void paint(Canvas canvas, ui.Size size) {
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.bevel
+      ..strokeWidth = strokeWidth
+      ..color = color;
+    for (var barcode in codes) {
+      final corners = barcode.corners
+          .map(
+            (point) => ui.Offset(
+              point.x / devicePixelRatio,
+              point.y / devicePixelRatio,
+            ),
+          )
+          .toList();
+      final path = Path()..addPolygon(corners, true);
+      canvas.drawPath(path, paint);
+      final valuePainter = TextPainter(
+        text: TextSpan(text: barcode.rawValue),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      valuePainter.paint(canvas, corners.first);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
+    return oldDelegate is! _CodesPainter ||
+        oldDelegate.devicePixelRatio != devicePixelRatio ||
+        oldDelegate.codes != codes ||
+        oldDelegate.strokeWidth != strokeWidth ||
+        oldDelegate.color != color;
+  }
+
+  @override
+  bool? hitTest(Offset position) {
+    return false;
+  }
+}
+
+extension on Barcode {
+  List<Point<double>> get corners => ArgumentError.checkNotNull(
+    cornerPoints,
+    'cornerPoints',
+  ).map((e) => e.mlPoint).toList();
+}
+
+extension on Point<int> {
+  Point<double> get mlPoint {
+    final ratio = ui.PlatformDispatcher.instance.views.first.devicePixelRatio;
+    final x = this.x / ratio;
+    final y = this.y / ratio;
+    return Point(x, y);
+  }
+}

@@ -13,6 +13,13 @@ workspace:
   - src/mars_logging
   - src/native_toolchain_x
   - src/zstd
+  - src/camerax/camerax_platform_interface
+  - src/camerax/camerax_android
+  - src/camerax/camerax_android/example
+  - src/camerax/camerax_ios
+  - src/camerax/camerax_ios/example
+  - src/camerax/camerax
+  - src/camerax/camerax/example
 
 hooks:
   user_defines:

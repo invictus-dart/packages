@@ -1,0 +1,1 @@
+enum TorchState { off, on }

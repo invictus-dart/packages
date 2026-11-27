@@ -1,0 +1,33 @@
+name: camerax
+description: "A new Flutter package project."
+version: 0.0.1
+repository: https://github.com/invictus-dart/packages/tree/master/src/camerax/camerax
+topics:
+  - camera
+  - camerax
+resolution: workspace
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  camerax_platform_interface: ^0.0.1
+  camerax_android: ^0.0.1
+  camerax_ios: ^0.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  pigeon: ^30.0.4
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        default_package: camerax_android
+      ios:
+        default_package: camerax_ios

@@ -1,0 +1,32 @@
+name: camerax_ios
+description: "A new Flutter plugin project."
+version: 0.0.1
+repository: https://github.com/invictus-dart/packages/tree/master/src/camerax/camerax_ios
+topics:
+  - camera
+  - camerax
+resolution: workspace
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.0.2
+  camerax_platform_interface: ^0.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  pigeon: ^30.0.4
+
+flutter:
+  plugin:
+    implements: camerax
+    platforms:
+      ios:
+        pluginClass: CameraXiOSPlugin
+        dartPluginClass: CameraXiOSPlugin
