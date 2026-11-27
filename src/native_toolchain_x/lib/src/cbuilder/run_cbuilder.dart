@@ -228,9 +228,7 @@ class RunCBuilder {
         arguments: [
           isMacToElfCross ? 'rcS' : 'rc',
           _toolPath(outDir.resolveUri(staticLibrary!), archiver_),
-          ...objectFiles.map(
-            (objectFile) => _toolPath(objectFile, archiver_!),
-          ),
+          ...objectFiles.map((objectFile) => _toolPath(objectFile, archiver_!)),
         ],
         logger: logger,
         processManager: processManager,
@@ -582,9 +580,7 @@ class RunCBuilder {
     Sanitizer.tsan: '-fsanitize=thread',
   };
 
-  static final _msvcSanitizers = {
-    Sanitizer.asan: '/fsanitize=address',
-  };
+  static final _msvcSanitizers = {Sanitizer.asan: '/fsanitize=address'};
 }
 
 String _appleDeploymentTarget(AppleVersion version) {
