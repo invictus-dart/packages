@@ -1,18 +1,19 @@
 # camerax_platform_interface
 
-A new Flutter plugin project.
+The common platform interface for the
+[camerax](https://pub.dev/packages/camerax) plugin.
 
-## Getting Started
+This package defines the platform contracts — `common`, `core`, `ml`, `video`
+and `view` — that platform implementations must support. It is implemented by
+[`camerax_android`](https://pub.dev/packages/camerax_android) and
+[`camerax_ios`](https://pub.dev/packages/camerax_ios), both of which use
+[Pigeon](https://pub.dev/packages/pigeon)-generated messaging defined in each
+package's `tool/pigeon.dart`.
 
-This project is a starting point for a Flutter
-[plug-in package](https://flutter.dev/to/develop-plugins),
-a specialized package that includes platform-specific implementation code for
-Android and/or iOS.
+## Implementing a new platform
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-
-The plugin project was generated without specifying the `--platforms` flag, no platforms are currently supported.
-To add platforms, run `flutter create -t plugin --platforms <platforms> .` in this directory.
-You can also find a detailed instruction on how to add platforms in the `pubspec.yaml` at https://flutter.dev/to/pubspec-plugin-platforms.
+Extend the `*Channel` classes (e.g. `MlAnalyzerChannel`, `CameraControllerChannel`)
+with `PlatformInterface` token verification, and register the implementations
+from your plugin class. Prefer to depend on
+[camerax](https://pub.dev/packages/camerax) directly; this package is mainly
+for plugin contributors.

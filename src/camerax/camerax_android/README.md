@@ -1,15 +1,26 @@
 # camerax_android
 
-A new Flutter plugin project.
+[![pub package](https://img.shields.io/pub/v/camerax_android.svg)](https://pub.dev/packages/camerax_android)
 
-## Getting Started
+Android implementation of the [camerax](https://pub.dev/packages/camerax)
+plugin, built directly on the AndroidX
+[CameraX](https://developer.android.com/training/camerax) 1.6.1 libraries.
 
-This project is a starting point for a Flutter
-[plug-in package](https://flutter.dev/to/develop-plugins),
-a specialized package that includes platform-specific implementation code for
-Android and/or iOS.
+It is selected automatically by `camerax` on Android, but can also be used
+directly for Android-specific interop:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+* `api/camera2` — Camera2 interop: `Camera2CameraControl`, `Camera2CameraInfo`
+  and `CaptureRequestOptions`.
+* `api/mlkit` — ML Kit types used by the `ml` implementation, such as barcode
+  and face detectors.
 
+## Requirements
+
+* `minSdk` 24 or higher.
+* Built with AGP 9 and
+  [built-in Kotlin](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors)
+  (Kotlin Gradle Plugin is no longer applied).
+
+The Pigeon bindings are regenerated with
+`dart run pigeon --input tool/pigeon.dart`. See the
+[example](example/) app for a complete usage sample.

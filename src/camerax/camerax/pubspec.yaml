@@ -1,6 +1,6 @@
 name: camerax
-description: "A new Flutter package project."
-version: 0.0.1
+description: "Work with audiovisual assets, control device cameras, process audio, and configure system audio interactions."
+version: 1.3.0
 repository: https://github.com/invictus-dart/packages/tree/master/src/camerax/camerax
 topics:
   - camera
@@ -14,9 +14,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  camerax_platform_interface: ^0.0.1
-  camerax_android: ^0.0.1
-  camerax_ios: ^0.0.1
+  camerax_platform_interface: ^1.3.0
+  camerax_android: ^1.3.0
+  camerax_ios: ^1.3.0
 
 dev_dependencies:
   flutter_test:

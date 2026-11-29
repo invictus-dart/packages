@@ -20,8 +20,8 @@ dependencies:
   cupertino_ui: ^1.1.0
   cupertino_icons: ^2.0.0
 
-  camerax: ^0.0.1
-  camerax_ios: ^0.0.1
+  camerax: ^1.3.0
+  camerax_ios: ^1.3.0
 
   logging: ^1.3.0
   go_router: ^18.1.4
