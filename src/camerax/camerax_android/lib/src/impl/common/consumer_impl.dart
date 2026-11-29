@@ -9,7 +9,7 @@ import '../video.dart';
 abstract base class ConsumerImpl<T> implements Consumer<T> {}
 
 final class ImageProxyConsumerImpl extends ConsumerImpl<ImageProxy> {
-  ImageProxyConsumerProxyApi api;
+  final ImageProxyConsumerProxyApi api;
 
   ImageProxyConsumerImpl.internal(this.api);
 }

@@ -16,7 +16,7 @@ final class AVAnalyzer$ResultConsumerImpl
 }
 
 final class ImageProxyConsumerImpl extends ConsumerImpl<ImageProxy> {
-  ImageProxyConsumerProxyApi api;
+  final ImageProxyConsumerProxyApi api;
 
   ImageProxyConsumerImpl.internal(this.api);
 }

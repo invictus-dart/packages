@@ -3,7 +3,7 @@ import 'package:pigeon/pigeon.dart';
 
 @ConfigurePigeon(
   PigeonOptions(
-    dartOut: 'lib/src/camerax.g.dart',
+    dartOut: 'lib/src/impl/camerax.g.dart',
     dartOptions: DartOptions(),
     kotlinOut: 'android/src/main/kotlin/dev/zeekr/camerax_android/CameraX.g.kt',
     kotlinOptions: KotlinOptions(

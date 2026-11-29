@@ -3,7 +3,7 @@ import 'package:pigeon/pigeon.dart';
 
 @ConfigurePigeon(
   PigeonOptions(
-    dartOut: 'lib/src/camerax.g.dart',
+    dartOut: 'lib/src/impl/camerax.g.dart',
     dartOptions: DartOptions(),
     swiftOut: 'ios/camerax_ios/Sources/camerax_ios/CameraX.g.swift',
     swiftOptions: SwiftOptions(errorClassName: 'CameraXError'),
