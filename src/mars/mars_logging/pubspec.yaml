@@ -2,7 +2,7 @@ name: mars_logging
 description: >-
   An integration which records logs from the logging package into mars.
 version: 1.0.0-dev.5
-repository: https://github.com/invictus-dart/packages/tree/master/src/mars_logging
+repository: https://github.com/invictus-dart/packages/tree/master/src/mars/mars_logging
 topics:
   - mars
   - logging

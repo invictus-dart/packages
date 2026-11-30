@@ -5,14 +5,6 @@ environment:
   sdk: ^3.10.0
 
 workspace:
-  - src/clover
-  - src/clover/example
-  - src/mars
-  - src/mars_flutter
-  - src/mars_flutter/example
-  - src/mars_logging
-  - src/native_toolchain_x
-  - src/zstd
   - src/camerax/camerax_platform_interface
   - src/camerax/camerax_android
   - src/camerax/camerax_android/example
@@ -20,6 +12,14 @@ workspace:
   - src/camerax/camerax_ios/example
   - src/camerax/camerax
   - src/camerax/camerax/example
+  - src/clover
+  - src/clover/example
+  - src/mars/mars
+  - src/mars/mars_flutter
+  - src/mars/mars_flutter/example
+  - src/mars/mars_logging
+  - src/native_toolchain_x
+  - src/zstd
 
 hooks:
   user_defines:

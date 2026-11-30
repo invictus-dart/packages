@@ -12,9 +12,7 @@ downstream.
 | --- | --- | --- |
 | [camerax](src/camerax/camerax/) | A CameraX-style camera plugin: photo, video, preview and stream analysis on Android (CameraX) and iOS (AVFoundation), federated into [camerax_platform_interface](src/camerax/camerax_platform_interface/), [camerax_android](src/camerax/camerax_android/) and [camerax_ios](src/camerax/camerax_ios/). | [![pub package](https://img.shields.io/pub/v/camerax.svg)](https://pub.dev/packages/camerax) |
 | [clover](src/clover/) | A lightweight MVVM framework for Flutter. It provides a ViewModel base class and a ViewModelBinding widget that rebuild views when the view model notifies changes. | [![pub package](https://img.shields.io/pub/v/clover.svg)](https://pub.dev/packages/clover) |
-| [mars](src/mars/) | Tencent/mars for Dart, the cross-platform component library developed by WeChat, built from vendored source via native assets build hooks. | [![pub package](https://img.shields.io/pub/v/mars.svg)](https://pub.dev/packages/mars) |
-| [mars_flutter](src/mars_flutter/) | Tencent/mars for Flutter. The Dart API is re-exported from mars, and the native APIs share the same library. | [![pub package](https://img.shields.io/pub/v/mars_flutter.svg)](https://pub.dev/packages/mars_flutter) |
-| [mars_logging](src/mars_logging/) | An integration which records logs from the logging package into mars. | [![pub package](https://img.shields.io/pub/v/mars_logging.svg)](https://pub.dev/packages/mars_logging) |
+| [mars](src/mars/mars/) | Tencent/mars for Dart, the cross-platform component library developed by WeChat, built from vendored source via native assets build hooks, extended by [mars_flutter](src/mars/mars_flutter/) for Flutter and [mars_logging](src/mars/mars_logging/) for the logging package. | [![pub package](https://img.shields.io/pub/v/mars.svg)](https://pub.dev/packages/mars) |
 | [native_toolchain_x](src/native_toolchain_x/) | A library to invoke the native C compiler installed on the host machine, with CMake and repository builders for building third-party sources in native assets hooks. | [![pub package](https://img.shields.io/pub/v/native_toolchain_x.svg)](https://pub.dev/packages/native_toolchain_x) |
 | [zstd](src/zstd/) | Zstandard (zstd) bindings for Dart: fast lossless compression, compiled from the official release sources through native assets build hooks. | [![pub package](https://img.shields.io/pub/v/zstd.svg)](https://pub.dev/packages/zstd) |
 
@@ -46,7 +44,7 @@ resolve together.
 
 ```sh
 dart pub get                  # resolve the whole workspace once, from the root
-dart analyze src/mars         # analyze a package from the root
+dart analyze src/mars/mars     # analyze a package from the root
 cd src/zstd && dart test      # run a package's tests from its own directory
 ```
 
