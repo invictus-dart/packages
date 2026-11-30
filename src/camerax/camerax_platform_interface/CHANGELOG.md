@@ -1,3 +1,7 @@
+## 1.3.2
+
+* Bump version.
+
 ## 1.3.1
 
 * Bump version.

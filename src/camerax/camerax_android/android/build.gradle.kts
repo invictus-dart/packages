@@ -95,8 +95,8 @@ dependencies {
     api("com.google.mlkit:segmentation-selfie:16.0.0-beta6")
     api("com.google.mlkit:text-recognition:16.0.1")
 
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.11.0")
 
     testImplementation("org.jetbrains.kotlin:kotlin-test")
     testImplementation("org.mockito:mockito-core:5.0.0")

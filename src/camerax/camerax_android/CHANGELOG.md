@@ -1,3 +1,7 @@
+## 1.3.2
+
+* Use `implementation` instead of `api` for `kotlinx-coroutines-play-services` and `kotlinx-coroutines-guava`, since they are only used internally and should not leak into consumer builds.
+
 ## 1.3.1
 
 * Add the `camera2` and `mlkit` API layers moved from the platform interface.

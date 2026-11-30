@@ -1,3 +1,7 @@
+## 1.3.2
+
+* Bump version.
+
 ## 1.3.1
 
 * Add the `avfoundation` and `vision` API layers moved from the platform interface.
