@@ -8,12 +8,6 @@ release sources through
 [native assets](https://dart.dev/tools/native-assets) build hooks, so nothing
 has to be installed or built by hand besides a C toolchain.
 
-## Status: Experimental
-
-**NOTE**: This package is published as a development prerelease
-(`1.0.0-dev.2`) to solicit feedback. The API surface is expected to change —
-potentially in breaking ways — before the stable `1.0.0` release.
-
 ## Features
 
 - **Codec API** — `zstd.encode` / `zstd.decode` on the shared `zstd` instance,

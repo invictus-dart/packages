@@ -7,11 +7,7 @@ component library developed by WeChat (Tencent) — built natively from vendored
 source through [native assets](https://dart.dev/tools/native-assets) build
 hooks, no manual build steps required.
 
-## Status: Experimental
-
-**NOTE**: This package is published as a development prerelease
-(`1.0.0-dev.3`) to solicit feedback. The API surface is expected to change —
-potentially in breaking ways — before the stable `1.0.0` release.
+## Status
 
 Currently the following Mars module is exposed:
 

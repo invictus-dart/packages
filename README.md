@@ -16,13 +16,6 @@ downstream.
 | [native_toolchain_x](src/native_toolchain_x/) | A library to invoke the native C compiler installed on the host machine, with CMake and repository builders for building third-party sources in native assets hooks. | [![pub package](https://img.shields.io/pub/v/native_toolchain_x.svg)](https://pub.dev/packages/native_toolchain_x) |
 | [zstd](src/zstd/) | Zstandard (zstd) bindings for Dart: fast lossless compression, compiled from the official release sources through native assets build hooks. | [![pub package](https://img.shields.io/pub/v/zstd.svg)](https://pub.dev/packages/zstd) |
 
-## Status
-
-`clover` and `camerax` follow their stable version lines on pub.dev. All other
-packages are published as development prereleases (`1.0.0-dev.N`) to solicit feedback;
-their API surfaces are expected to change — potentially in breaking ways —
-before their stable `1.0.0` releases.
-
 ## Requirements
 
 - Dart SDK `^3.10.0` with native assets enabled (the default in recent SDKs).

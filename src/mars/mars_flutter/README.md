@@ -9,11 +9,7 @@
 - iOS/macOS load Flutter's bundled `mars.framework` with `dlopen`/`dlsym`.
 - Dart and native code share the same Mars library and component instances.
 
-## Status: Experimental
-
-**NOTE**: This package is published as a development prerelease
-(`1.0.0-dev.1`) to solicit feedback. The API surface is expected to change —
-potentially in breaking ways — before the stable `1.0.0` release.
+## Status
 
 Currently XLog is the only bridged component; bindings for the other Mars
 modules (STN networking, SDT, Comm) will follow. Native Windows and Linux APIs
@@ -31,19 +27,6 @@ are planned as well — until then, use the Dart API on those platforms.
 
 On Windows and Linux use the Dart API, which is served by the `mars` package's
 native assets build hooks; native APIs for these platforms are planned.
-
-## Installation
-
-```yaml
-dependencies:
-  mars_flutter: ^1.0.0-dev.1
-```
-
-The native Mars library is compiled from source when your app builds, through
-the native assets build hooks of the `mars` package. The C/C++ toolchain and
-build tools for each target platform are therefore required — see the
-[`mars` package README](../mars) for the full list (Android NDK, Xcode, Visual
-Studio, Perl, NASM, `jom` on Windows, `make`, `tar`, `cmake`).
 
 ## Usage
 

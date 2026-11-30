@@ -8,13 +8,9 @@ drop-in replacement for
 the builders needed to fetch and compile third-party C/C++ sources inside
 [native assets](https://dart.dev/tools/native-assets) build hooks.
 
-## Status: Experimental
+## Status
 
-**NOTE**: This package is published as a development prerelease
-(`1.0.0-dev.3`) to solicit feedback. The API surface is expected to change —
-potentially in breaking ways — before the stable `1.0.0` release.
-
-`native_toolchain_x` starts from `native_toolchain_c` `0.19.5`, and everything
+`native_toolchain_x` starts from `native_toolchain_c` `0.19.6`, and everything
 that package exports is available here under the same names, so a build hook
 can switch imports without other changes. On top of that it adds:
 
