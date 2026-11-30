@@ -10,6 +10,12 @@ on:
       - "zstd-v[0-9]+.[0-9]+.[0-9]+"
 
 jobs:
+  # The reusable workflow uploads and downloads its package archive under a
+  # single fixed artifact name ("package-archive", overwrite: true), so two
+  # concurrently publishing jobs overwrite each other's archive and
+  # cross-publish the wrong package. Jobs inside a family are therefore
+  # serialized: each package's publish finishes before the next package's
+  # "Package archive" step runs.
   publish_camerax_platform_interface:
     if: startsWith(github.ref_name, 'camerax')
     permissions:
@@ -26,7 +32,7 @@ jobs:
     with:
       working-directory: src/camerax/camerax_android
   publish_camerax_ios:
-    needs: publish_camerax_platform_interface
+    needs: publish_camerax_android
     if: startsWith(github.ref_name, 'camerax')
     permissions:
       id-token: write # Required for authentication using OIDC
@@ -34,7 +40,7 @@ jobs:
     with:
       working-directory: src/camerax/camerax_ios
   publish_camerax:
-    needs: [publish_camerax_android, publish_camerax_ios]
+    needs: publish_camerax_ios
     if: startsWith(github.ref_name, 'camerax')
     permissions:
       id-token: write # Required for authentication using OIDC
@@ -66,7 +72,7 @@ jobs:
     with:
       working-directory: src/mars/mars_logging
   publish_mars_flutter:
-    needs: publish_mars
+    needs: publish_mars_logging
     if: startsWith(github.ref_name, 'mars')
     permissions:
       id-token: write # Required for authentication using OIDC
