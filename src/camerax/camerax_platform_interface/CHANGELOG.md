@@ -1,3 +1,7 @@
+## 1.3.1
+
+* Bump version.
+
 ## 1.3.0
 
 * Move the `camera2` and `avfoundation` interop modules into the end-platform packages `camerax_android` and `camerax_ios`.

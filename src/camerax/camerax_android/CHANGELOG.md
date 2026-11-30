@@ -1,4 +1,4 @@
-## 1.3.0
+## 1.3.1
 
 * Add the `camera2` and `mlkit` API layers moved from the platform interface.
 * Implement the new `ml` module on top of ML Kit.
@@ -6,6 +6,7 @@
 * Regenerate the Pigeon bindings as `CameraX.g.kt` and `camerax.g.dart`.
 * Migrate to AGP 9 built-in Kotlin and the new Kotlin `compilerOptions` DSL.
 * Expose the CameraX dependencies with `api` instead of `implementation` so the CameraX types are visible to consumers.
+* Declare the `meta` dependency used by the generated Pigeon sources.
 * Migrate the example to the standalone `material_ui` package.
 * Update the minimum supported SDK version to Flutter 3.44 / Dart 3.12.
 * Add a platform-specific example app.

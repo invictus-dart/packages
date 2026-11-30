@@ -1,4 +1,4 @@
-## 1.3.0
+## 1.3.1
 
 * Migrate the plugin to the `invictus-dart/packages` monorepo.
 * Replace the `vision` and `visionx` modules with the redesigned `ml` module: `MlAnalyzer`, `MlDetector`, `MlImage` and `MlObject`.
