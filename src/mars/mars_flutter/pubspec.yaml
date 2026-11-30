@@ -1,0 +1,40 @@
+name: mars_flutter
+description: >-
+  Tencent/mars for Flutter. The Dart API is re-exported from
+  mars, and the native APIs share the same library.
+version: 1.0.0
+repository: https://github.com/invictus-dart/packages/tree/master/src/mars/mars_flutter
+topics:
+  - mars
+resolution: workspace
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mars: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: dev.invictus_dart.mars_flutter
+        pluginClass: MarsFlutterPlugin
+      ios:
+        sharedDarwinSource: true
+        pluginClass: MarsFlutterPlugin
+      macos:
+        sharedDarwinSource: true
+        pluginClass: MarsFlutterPlugin
+      windows:
+        pluginClass: MarsFlutterPluginCApi
+      linux:
+        pluginClass: MarsFlutterPlugin

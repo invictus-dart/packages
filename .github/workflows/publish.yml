@@ -1,0 +1,91 @@
+name: Publish to pub.dev
+
+on:
+  push:
+    tags:
+      - "camerax-v[0-9]+.[0-9]+.[0-9]+"
+      - "clover-v[0-9]+.[0-9]+.[0-9]+"
+      - "mars-v[0-9]+.[0-9]+.[0-9]+"
+      - "native_toolchain_x-v[0-9]+.[0-9]+.[0-9]+"
+      - "zstd-v[0-9]+.[0-9]+.[0-9]+"
+
+jobs:
+  publish_camerax_platform_interface:
+    if: startsWith(github.ref_name, 'camerax')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/camerax/camerax_platform_interface
+  publish_camerax_android:
+    needs: publish_camerax_platform_interface
+    if: startsWith(github.ref_name, 'camerax')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/camerax/camerax_android
+  publish_camerax_ios:
+    needs: publish_camerax_platform_interface
+    if: startsWith(github.ref_name, 'camerax')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/camerax/camerax_ios
+  publish_camerax:
+    needs: [publish_camerax_android, publish_camerax_ios]
+    if: startsWith(github.ref_name, 'camerax')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/camerax/camerax
+
+  publish_clover:
+    if: startsWith(github.ref_name, 'clover')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/clover
+
+  publish_mars:
+    if: startsWith(github.ref_name, 'mars')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/mars/mars
+  publish_mars_logging:
+    needs: publish_mars
+    if: startsWith(github.ref_name, 'mars')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/mars/mars_logging
+  publish_mars_flutter:
+    needs: publish_mars
+    if: startsWith(github.ref_name, 'mars')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/mars/mars_flutter
+
+  publish_native_toolchain_x:
+    if: startsWith(github.ref_name, 'native_toolchain_x')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/native_toolchain_x
+
+  publish_zstd:
+    if: startsWith(github.ref_name, 'zstd')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/zstd
