@@ -1,6 +1,6 @@
 name: camerax_android
 description: "Android implementation of the camerax plugin."
-version: 1.3.1
+version: 1.3.2
 repository: https://github.com/invictus-dart/packages/tree/master/src/camerax/camerax_android
 topics:
   - camera
@@ -15,7 +15,7 @@ dependencies:
   flutter:
     sdk: flutter
   plugin_platform_interface: ^2.0.2
-  camerax_platform_interface: ^1.3.1
+  camerax_platform_interface: ^1.3.2
   meta: ^1.19.0
 
 dev_dependencies:
