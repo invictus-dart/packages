@@ -1,8 +1,9 @@
-## 1.3.0
+## 1.3.1
 
 * Add the `avfoundation` and `vision` API layers moved from the platform interface.
 * Implement the new `ml` module on top of the `AVAnalyzer` and the Vision framework.
 * Bump the minimum deployment target to iOS 15.0.
+* Declare the `meta` dependency used by the generated Pigeon sources.
 * Migrate the example to the standalone `cupertino_ui` package.
 * Update the minimum supported SDK version to Flutter 3.44 / Dart 3.12.
 * Add a platform-specific example app.
