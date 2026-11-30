@@ -1,0 +1,39 @@
+name: Publish camerax to pub.dev
+
+on:
+  push:
+    tags:
+      - "camerax-v[0-9]+.[0-9]+.[0-9]+"
+
+jobs:
+  publish_camerax_platform_interface:
+    if: startsWith(github.ref_name, 'camerax')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/camerax/camerax_platform_interface
+  publish_camerax_android:
+    needs: publish_camerax_platform_interface
+    if: startsWith(github.ref_name, 'camerax')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/camerax/camerax_android
+  publish_camerax_ios:
+    needs: publish_camerax_platform_interface
+    if: startsWith(github.ref_name, 'camerax')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/camerax/camerax_ios
+  publish_camerax:
+    needs: [publish_camerax_android, publish_camerax_ios]
+    if: startsWith(github.ref_name, 'camerax')
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: src/camerax/camerax
