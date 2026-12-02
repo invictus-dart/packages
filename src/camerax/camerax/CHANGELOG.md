@@ -1,3 +1,7 @@
+## 1.3.3
+
+* On Android, remove the unused ML Kit dependencies (`image-labeling`, `object-detection`, `pose-detection`, `segmentation-selfie`, `text-recognition`) to reduce the installed size. Only barcode scanning and face detection are currently implemented.
+
 ## 1.3.2
 
 * On Android, use `implementation` instead of `api` for `kotlinx-coroutines-play-services` and `kotlinx-coroutines-guava`, since they are only used internally and should not leak into consumer builds.

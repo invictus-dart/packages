@@ -89,11 +89,11 @@ dependencies {
 
     api("com.google.mlkit:barcode-scanning:17.3.0")
     api("com.google.mlkit:face-detection:16.1.7")
-    api("com.google.mlkit:image-labeling:17.0.9")
-    api("com.google.mlkit:object-detection:17.0.2")
-    api("com.google.mlkit:pose-detection:17.0.0")
-    api("com.google.mlkit:segmentation-selfie:16.0.0-beta6")
-    api("com.google.mlkit:text-recognition:16.0.1")
+    // api("com.google.mlkit:image-labeling:17.0.9")
+    // api("com.google.mlkit:object-detection:17.0.2")
+    // api("com.google.mlkit:pose-detection:17.0.0")
+    // api("com.google.mlkit:segmentation-selfie:16.0.0-beta6")
+    // api("com.google.mlkit:text-recognition:16.0.1")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.11.0")
