@@ -93,11 +93,11 @@ void main(List<String> arguments) async {
         // Module-local declaration: -w (boost/CMakeLists.txt L5).
         flags: targetOS == .windows
             ? [
-                '/w',
                 ..._getUtilsCxxFlags(targetOS),
                 ..._getCMakeFlags(targetOS, targetArchitecture),
+                ..._getNoWarnFlags(targetOS),
               ]
-            : const ['-w'],
+            : _getNoWarnFlags(targetOS),
         // Module-local declaration: -DBOOST_NO_EXCEPTIONS (boost/CMakeLists.txt
         // L14). Note: XLOGGER_TAG keeps the local value "mars::boost"; the
         // upstream project name is mars-boost ("mars::mars-boost") — a known,
@@ -231,6 +231,7 @@ void main(List<String> arguments) async {
           ..._getExtraFlags(targetOS),
           ..._getCMakeFlags(targetOS, targetArchitecture),
           ..._getMsvcStandardPreprocessorFlags(targetOS),
+          ..._getNoWarnFlags(targetOS),
         ],
         // Module-local declaration: Android adds -DUSING_XLOG_WEAK_FUNC
         // (comm/CMakeLists.txt L117) so xlogger.cc compiled into comm is a
@@ -311,6 +312,7 @@ void main(List<String> arguments) async {
           ..._getExtraFlags(targetOS),
           ..._getCMakeFlags(targetOS, targetArchitecture),
           ..._getMsvcStandardPreprocessorFlags(targetOS),
+          ..._getNoWarnFlags(targetOS),
         ],
         // No USING_XLOG_WEAK_FUNC here (upstream defines it for the whole
         // comm target on Android, comm/CMakeLists.txt L117, but then
@@ -350,6 +352,7 @@ void main(List<String> arguments) async {
           ..._getExtraFlags(targetOS),
           ..._getCMakeFlags(targetOS, targetArchitecture),
           ..._getMsvcStandardPreprocessorFlags(targetOS),
+          ..._getNoWarnFlags(targetOS),
         ],
         defines: {
           ..._getUtilsDefines('boot', targetOS, targetArchitecture),
@@ -397,6 +400,7 @@ void main(List<String> arguments) async {
           ..._getExtraFlags(targetOS),
           ..._getCMakeFlags(targetOS, targetArchitecture),
           ..._getMsvcStandardPreprocessorFlags(targetOS),
+          ..._getNoWarnFlags(targetOS),
         ],
         defines: {
           ..._getUtilsDefines('xlog', targetOS, targetArchitecture),
@@ -442,6 +446,7 @@ void main(List<String> arguments) async {
           ..._getExtraFlags(targetOS),
           ..._getCMakeFlags(targetOS, targetArchitecture),
           ..._getMsvcStandardPreprocessorFlags(targetOS),
+          ..._getNoWarnFlags(targetOS),
         ],
         defines: {
           ..._getUtilsDefines('xlog', targetOS, targetArchitecture),
@@ -474,6 +479,7 @@ void main(List<String> arguments) async {
           ..._getExtraFlags(targetOS),
           ..._getCMakeFlags(targetOS, targetArchitecture),
           ..._getMsvcStandardPreprocessorFlags(targetOS),
+          ..._getNoWarnFlags(targetOS),
         ],
         defines: {
           ..._getUtilsDefines('baseevent', targetOS, targetArchitecture),
@@ -511,6 +517,7 @@ void main(List<String> arguments) async {
           ..._getExtraFlags(targetOS),
           ..._getCMakeFlags(targetOS, targetArchitecture),
           ..._getMsvcStandardPreprocessorFlags(targetOS),
+          ..._getNoWarnFlags(targetOS),
         ],
         defines: {
           ..._getUtilsDefines('app', targetOS, targetArchitecture),
@@ -561,6 +568,7 @@ void main(List<String> arguments) async {
           ..._getExtraFlags(targetOS),
           ..._getCMakeFlags(targetOS, targetArchitecture),
           ..._getMsvcStandardPreprocessorFlags(targetOS),
+          ..._getNoWarnFlags(targetOS),
         ],
         defines: {
           ..._getUtilsDefines('sdt', targetOS, targetArchitecture),
@@ -636,6 +644,7 @@ void main(List<String> arguments) async {
           ..._getExtraFlags(targetOS),
           ..._getCMakeFlags(targetOS, targetArchitecture),
           ..._getMsvcStandardPreprocessorFlags(targetOS),
+          ..._getNoWarnFlags(targetOS),
         ],
         defines: {
           ..._getUtilsDefines('stn', targetOS, targetArchitecture),
@@ -712,6 +721,7 @@ void main(List<String> arguments) async {
         ..._getUtilsCxxFlags(targetOS),
         ..._getCMakeFlags(targetOS, targetArchitecture),
         ..._getMsvcStandardPreprocessorFlags(targetOS),
+        ..._getNoWarnFlags(targetOS),
       ],
       defines: {
         ..._getUtilsDefines('mars', targetOS, targetArchitecture),
@@ -961,6 +971,10 @@ List<String> _getCMakeFlags(OS targetOS, Architecture targetArchitecture) => [
 ///   activate unverified old-boost __cplusplus branches).
 List<String> _getMsvcStandardPreprocessorFlags(OS targetOS) => [
   if (targetOS == .windows) ...['/Zc:preprocessor', '/Zc:__cplusplus'],
+];
+
+List<String> _getNoWarnFlags(OS targetOS) => [
+  targetOS == .windows ? '/w' : '-w',
 ];
 
 /// Upstream source: comm/utils.cmake.

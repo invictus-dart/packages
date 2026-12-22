@@ -49,7 +49,7 @@ final class ZstdBuilder implements Builder {
 
     // 1. Get zstd repository
     final repositoryPart = DownloadBuilder.tgz(url: url, sha256: sha256);
-    await repositoryPart.run(input: input, output: output);
+    await repositoryPart.run(input: input, output: output, logger: logger);
     // 2. Compile static library with CMake
     final builder = CMakeBuilder(
       srcDir: srcDir,
@@ -64,7 +64,7 @@ final class ZstdBuilder implements Builder {
         if (targetOS == .windows) 'ZSTD_USE_STATIC_RUNTIME': 'ON',
       },
     );
-    await builder.run(input: input, output: output);
+    await builder.run(input: input, output: output, logger: logger);
     // 3. Add code asset when link is enabled
     final libraries = getZstdLibraries(targetOS);
     if (input.config.linkingEnabled) {

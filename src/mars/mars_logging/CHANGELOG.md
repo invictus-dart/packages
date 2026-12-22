@@ -1,3 +1,8 @@
+## 1.0.1
+
+- Version alignment with `mars 1.0.1` (build-hook logging and warning
+  suppression in the native library). No API changes.
+
 ## 1.0.0
 
 - `Xlog.onRecord`: forwards `package:logging` records to the Mars XLog logger.

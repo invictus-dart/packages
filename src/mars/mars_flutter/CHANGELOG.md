@@ -1,3 +1,9 @@
+## 1.0.1
+
+- Version alignment with `mars 1.0.1`: the build hooks of the underlying
+  native library disable compiler warnings and route sub-builder logging
+  through the caller's logger. No Flutter-side API changes.
+
 ## 1.0.0
 
 - Flutter plugin for Mars. The Dart API is re-exported from `package:mars`, so
