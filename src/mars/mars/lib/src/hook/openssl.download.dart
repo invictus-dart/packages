@@ -214,7 +214,7 @@ class OpensslBuilder implements Builder {
       dir: outDir,
       stripComponents: 1,
     );
-    await builder.run(input: input, output: output);
+    await builder.run(input: input, output: output, logger: logger);
 
     final libraries = getOpensslLibraries(targetOS);
     if (input.config.linkingEnabled) {

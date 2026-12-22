@@ -98,7 +98,7 @@ final class OpensslBuilder implements Builder {
 
     // 1. Get openssl repository
     final repositoryPart = DownloadBuilder.tgz(url: url, sha256: sha256);
-    await repositoryPart.run(input: input, output: output);
+    await repositoryPart.run(input: input, output: output, logger: logger);
     // 2. Configure with Perl
     final perl = await Tools.perl.resolve(context);
     final target = switch (targetOS) {

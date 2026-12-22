@@ -1,3 +1,15 @@
+## 1.0.1
+
+- Build hooks disable compiler warnings for every native module: `-w` on
+  Clang/GCC and `/w` on MSVC, appended after all other warning flags via the
+  shared `_getNoWarnFlags` helper in `hook/build.dart` (boost previously
+  suppressed warnings ad hoc). The vendored sources no longer flood the build
+  log with thousands of warnings; error diagnostics are unaffected.
+- The openssl and zstd hooks now forward `logger` into their
+  `DownloadBuilder`/`CMakeBuilder` sub-runs. These previously fell back to the
+  builders' default INFO loggers, printing toolchain output to the hook's
+  stdout regardless of the caller's logging configuration.
+
 ## 1.0.0
 
 - Dart bindings for Tencent/mars `release/2024-t3.1` (`a8c6c7d3`), compiled
