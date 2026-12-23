@@ -2,7 +2,7 @@ name: mars
 description: >-
   Tencent/mars for Dart, the cross-platform component library developed
   by WeChat, built from vendored source via native assets build hooks.
-version: 1.0.1
+version: 1.0.2
 repository: https://github.com/invictus-dart/packages/tree/master/src/mars/mars
 topics:
   - mars
