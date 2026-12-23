@@ -1,3 +1,7 @@
+## 1.0.2
+
+- Rename the organization identifiers to `dev.zeekr`.
+
 ## 1.0.1
 
 - Version alignment with `mars 1.0.1`: the build hooks of the underlying

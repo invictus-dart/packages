@@ -1,4 +1,4 @@
-package dev.invictus_dart.mars_flutter
+package dev.zeekr.mars_flutter
 
 enum class CompressLevel(internal val value: Int) {
     LEVEL1(1),

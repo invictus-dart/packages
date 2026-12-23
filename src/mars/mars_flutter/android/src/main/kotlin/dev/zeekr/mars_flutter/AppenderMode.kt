@@ -1,4 +1,4 @@
-package dev.invictus_dart.mars_flutter
+package dev.zeekr.mars_flutter
 
 enum class AppenderMode(internal val value: Int) {
     ASYNC(0),

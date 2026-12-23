@@ -1,11 +1,11 @@
-package dev.invictus_dart.mars_flutter_example
+package dev.zeekr.mars_flutter_example
 
 import android.os.Bundle
-import dev.invictus_dart.mars_flutter.AppenderMode
-import dev.invictus_dart.mars_flutter.CompressLevel
-import dev.invictus_dart.mars_flutter.CompressMode
-import dev.invictus_dart.mars_flutter.LogLevel
-import dev.invictus_dart.mars_flutter.xlog
+import dev.zeekr.mars_flutter.AppenderMode
+import dev.zeekr.mars_flutter.CompressLevel
+import dev.zeekr.mars_flutter.CompressMode
+import dev.zeekr.mars_flutter.LogLevel
+import dev.zeekr.mars_flutter.xlog
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.util.PathUtils
 import java.io.File

@@ -1,4 +1,4 @@
-group = "dev.invictus_dart.mars_flutter"
+group = "dev.zeekr.mars_flutter"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -26,7 +26,7 @@ plugins {
 }
 
 android {
-    namespace = "dev.invictus_dart.mars_flutter"
+    namespace = "dev.zeekr.mars_flutter"
 
     compileSdk = 36
 

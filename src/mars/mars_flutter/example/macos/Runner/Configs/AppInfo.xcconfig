@@ -8,7 +8,7 @@
 PRODUCT_NAME = mars_flutter_example
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = dev.invictus-dart.marsFlutterExample
+PRODUCT_BUNDLE_IDENTIFIER = dev.zeekr.marsFlutterExample
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 dev.invictus-dart. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 dev.zeekr. All rights reserved.

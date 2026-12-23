@@ -1,3 +1,7 @@
+## 1.0.2
+
+- Bump version.
+
 ## 1.0.1
 
 - Version alignment with `mars 1.0.1` (build-hook logging and warning

@@ -1,3 +1,7 @@
+## 1.0.2
+
+- Bump version.
+
 ## 1.0.1
 
 - Build hooks disable compiler warnings for every native module: `-w` on

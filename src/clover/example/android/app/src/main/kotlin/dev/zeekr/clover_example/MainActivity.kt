@@ -1,4 +1,4 @@
-package dev.invictus_dart.clover_example
+package dev.zeekr.clover_example
 
 import io.flutter.embedding.android.FlutterActivity
 

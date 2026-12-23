@@ -1,4 +1,4 @@
-package dev.invictus_dart.mars_flutter
+package dev.zeekr.mars_flutter
 
 enum class CompressMode(internal val value: Int) {
     ZLIB(0),
