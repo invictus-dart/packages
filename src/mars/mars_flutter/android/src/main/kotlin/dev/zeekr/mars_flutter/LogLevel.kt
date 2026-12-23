@@ -1,4 +1,4 @@
-package dev.invictus_dart.mars_flutter
+package dev.zeekr.mars_flutter
 
 enum class LogLevel(val value: Int) {
     ALL(0),

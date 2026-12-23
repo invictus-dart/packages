@@ -26,7 +26,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: dev.invictus_dart.mars_flutter
+        package: dev.zeekr.mars_flutter
         pluginClass: MarsFlutterPlugin
       ios:
         sharedDarwinSource: true

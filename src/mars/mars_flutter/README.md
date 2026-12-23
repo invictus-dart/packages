@@ -88,7 +88,7 @@ It reloads when `filePath` or `privKey` changes.
 ### Android
 
 ```kotlin
-import dev.invictus_dart.mars_flutter.xlog
+import dev.zeekr.mars_flutter.xlog
 
 xlog.open(logsDir = logsDir, cacheDir = cacheDir)
 xlog.info("NativeTag", "hello from Android")

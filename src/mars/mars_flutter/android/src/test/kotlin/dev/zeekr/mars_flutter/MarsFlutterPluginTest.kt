@@ -1,4 +1,4 @@
-package dev.invictus_dart.mars_flutter
+package dev.zeekr.mars_flutter
 
 /*
  * This demonstrates a simple unit test of the Kotlin portion of this plugin's implementation.
